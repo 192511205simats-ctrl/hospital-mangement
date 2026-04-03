@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="welcome-banner">
+  <h2>Welcome to MediCare Hospital 👋</h2>
+  <p>Manage patients, doctors, appointments and billing all in one place.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon blue">🧑‍⚕️</div>
+    <div class="stat-info">
+      <div class="num">{{ patients_count }}</div>
+      <div class="lbl">Total Patients</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">👨‍⚕️</div>
+    <div class="stat-info">
+      <div class="num">{{ doctors_count }}</div>
+      <div class="lbl">Doctors</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon orange">📅</div>
+    <div class="stat-info">
+      <div class="num">{{ appt_count }}</div>
+      <div class="lbl">Appointments</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon red">💳</div>
+    <div class="stat-info">
+      <div class="num">{{ pending_bills }}</div>
+      <div class="lbl">Pending Bills</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK ACCESS -->
+<div class="page-header">
+  <div><h2>Quick Access</h2><p>Jump to any module</p></div>
+</div>
+<div class="quick-grid">
+  <a href="{{ url_for('patients') }}" class="quick-card">
+    <div class="qicon">🧑‍⚕️</div>
+    <div class="qtitle">Patients</div>
+    <div class="qsub">Add & manage patients</div>
+  </a>
+  <a href="{{ url_for('doctors') }}" class="quick-card">
+    <div class="qicon">👨‍⚕️</div>
+    <div class="qtitle">Doctors</div>
+    <div class="qsub">Doctor profiles</div>
+  </a>
+  <a href="{{ url_for('appointments') }}" class="quick-card">
+    <div class="qicon">📅</div>
+    <div class="qtitle">Appointments</div>
+    <div class="qsub">Book & track appointments</div>
+  </a>
+  <a href="{{ url_for('billing') }}" class="quick-card">
+    <div class="qicon">💳</div>
+    <div class="qtitle">Billing</div>
+    <div class="qsub">Generate invoices</div>
+  </a>
+</div>
+{% endblock %}
